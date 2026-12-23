@@ -161,6 +161,17 @@
       }
     },
     {
+      "id": "noches",
+      "titulo": "Noches de Voguing",
+      "anio": 2022,
+      "descripcion": "Diseño de piezas gráficas para comunicar una serie de encuentros en torno a la cultura ballroom y el voguing.",
+      "categoria": "diseño gráfico",
+      "detalles": {
+        "01": {},
+        "02": {}
+      }
+    },
+    {
       "id": "fdd",
       "titulo": "Frente Diverso y Disidente",
       "anio": 2022,

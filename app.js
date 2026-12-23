@@ -1,16 +1,12 @@
-
-
 const celdasEl = document.querySelector('.celdas');
 const palEls = [...document.querySelectorAll('.pal')];
-
-
 function medirLetras() {
   const cv = document.createElement('canvas').getContext('2d');
   const cs = getComputedStyle(celdasEl);
   cv.font = `${cs.fontWeight} 100px ${cs.fontFamily}`;
   document.querySelectorAll('.c').forEach(c => {
     const l = c.querySelector('.l'), m = cv.measureText(l.textContent);
-    const margen = .006; 
+    const margen = .006;
     c.style.setProperty('--iw', (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) / 100 + margen * 2);
     l.style.textIndent = (m.actualBoundingBoxLeft / 100 + margen) + 'em';
   });
@@ -23,14 +19,13 @@ function ajustarNombre() {
   objetivos.forEach(el => {
     el.style.fontSize = '100px';
     let f = 100 * W / el.getBoundingClientRect().width;
-    if (compu) f = Math.min(f, window.innerHeight * 0.42); 
+    if (compu) f = Math.min(f, window.innerHeight * 0.42);
     el.style.fontSize = f + 'px';
   });
 }
 medirLetras(); ajustarNombre();
 document.fonts.ready.then(() => { medirLetras(); ajustarNombre(); });
-window.addEventListener('resize', ajustarNombre);
-
+window.addEventListener('resize', e => { if (cambioAncho(e)) ajustarNombre(); });
 
 const indice = document.getElementById('indice');
 const preview = document.getElementById('preview');
@@ -39,33 +34,33 @@ const vista = document.getElementById('proyecto');
 let datos = [];
 const spans = [3, 2, 4, 3, 2, 3], ys = ['0', '8vh', '2vh', '10vh', '4vh', '0'];
 const rots = [-3, 2, -1.5, 3, -2, 1.5], ars = ['4 / 5', '1 / 1', '3 / 4', '4 / 5', '1 / 1', '3 / 4'];
-const desplazamientos = [0, 8, 3, 14, 5, 11]; 
+const desplazamientos = [0, 8, 3, 14, 5, 11];
 const giros = [-2, 1.5, -1, 2, -2.5, 1];
 
-
-
-const EXT = ['webp', 'jpg', 'jpeg', 'png', 'gif'];
-function existe(url) {
-  return new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = url; });
+let anchoVentana = innerWidth, ultimo = null, cambio = false;
+function cambioAncho(e) {
+  if (e !== ultimo) { ultimo = e; cambio = innerWidth !== anchoVentana; anchoVentana = innerWidth; }
+  return cambio;
 }
-function existePdf(u) { return fetch(u, { method: 'HEAD' }).then(r => r.ok).catch(() => false); }
-async function buscarArchivo(base, n) {
+const EXT = ['avif', 'webp', 'jpg', 'jpeg', 'png', 'gif', 'svg'];
+const cache = new Map();
+function existeArchivo(u) {
+  if (!cache.has(u)) cache.set(u, fetch(u, { method: 'HEAD' }).then(r => r.ok).catch(() => false));
+  return cache.get(u);
+}
+async function archivoNumero(base, n) {
   const nn = String(n).padStart(2, '0');
-  for (const e of [...EXT, 'pdf']) {
-    const u = `${base}${nn}.${e}`;
-    if (await (e === 'pdf' ? existePdf(u) : existe(u))) return u;
-  }
-  return null;
+  const hits = await Promise.all(EXT.map(e => existeArchivo(`${base}${nn}.${e}`).then(ok => ok ? `${base}${nn}.${e}` : null)));
+  return hits.find(Boolean) || null;
 }
 async function descubrir(id) {
-  const base = `img/${id}/`, encontradas = [];
-  for (let ini = 1; ini <= 60; ini += 6) { 
-    const lote = await Promise.all([...Array(6)].map((_, k) => buscarArchivo(base, ini + k)));
-    for (const u of lote) { if (!u) return encontradas; encontradas.push(u); }
+  const base = `img/${id}/`, out = [];
+  for (let ini = 1; ini <= 60; ini += 4) {
+    const lote = await Promise.all([0, 1, 2, 3].map(k => archivoNumero(base, ini + k)));
+    for (const u of lote) { if (!u) return out; out.push(u); }
   }
-  return encontradas;
+  return out;
 }
-
 function candidatosPortada(id) {
   const b = `img/${id}/`;
   return [...EXT.map(e => `${b}portada.${e}`), ...EXT.map(e => `${b}01.${e}`)];
@@ -86,7 +81,7 @@ fetch('proyectos.json')
       m.className = 'mini';
       m.style.cssText = `--s:${spans[i]};--y:${ys[i]};--r:${rots[i]}deg;--a:${ars[i]}`;
       m.href = '#' + p.id;
-      m.innerHTML = `<span class="caja"><img alt=""></span><span class="num">${String(i + 1).padStart(2, '0')}</span>`;
+      m.innerHTML = `<span class="caja"><img alt="" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.hidden=true;this.classList.add('ok')"></span><span class="num">${String(i + 1).padStart(2, '0')}</span>`;
       const im = m.querySelector('img');
       ponerSrc(im, candidatosPortada(p.id), () => im.remove());
       tira.appendChild(m);
@@ -111,8 +106,6 @@ fetch('proyectos.json')
   })
   .then(ruta)
   .catch(() => { indice.textContent = 'No se pudo cargar proyectos.json'; });
-
-
 
 const esMovil = matchMedia('(hover: none), (max-width: 799px)');
 let activo = null;
@@ -142,35 +135,27 @@ window.addEventListener('mousemove', e => {
     `translate(${e.clientX + 24}px, ${e.clientY - 60}px) rotate(${giro}deg)`;
 });
 
-
-
-
 function idYoutube(v) {
   const s = (typeof v === 'string' ? v : (v.url || v.id || '')).trim();
   const m = s.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
   return m ? m[1] : (/^[\w-]{11}$/.test(s) ? s : null);
 }
 
-
-
 async function listarImagenes(p) {
   const videos = [].concat(p.video || []).map(v => ({ video: idYoutube(v), tipo: 'video', ancho: v.ancho || 12, pie: v.pie })).filter(v => v.video);
   return [...videos, ...(await listarFotos(p))];
 }
-
-
 async function listarFotos(p) {
   const det = p.detalles || {};
   const urls = await descubrir(p.id);
   const revista = `img/${p.id}/revista.pdf`;
-  if (await existePdf(revista)) urls.push(revista);
+  if (await existeArchivo(revista)) urls.push(revista);
   return urls.map((url, k) => {
     const nombre = url.split('/').pop();
     const d = det[String(k + 1).padStart(2, '0')] || det[nombre] || {};
     return { url, archivo: url, pdf: /\.pdf$/i.test(url), tipo: d.tipo || p.tipo || 'foto', ancho: d.ancho, pie: d.pie, ajuste: d.ajuste };
   });
 }
-
 
 function medir(im) {
   return new Promise(r => {
@@ -193,23 +178,18 @@ async function mostrarProyecto(i) {
   const mosaico = vista.querySelector('.mosaico');
   let items = await listarImagenes(p);
   await Promise.all(items.map(im => im.video || im.pdf ? 0 : medir(im)));
-  
-  if (!vista.contains(mosaico)) return; 
+  if (!vista.contains(mosaico)) return;
   mosaico._items = items;
   pintarMosaico(mosaico, items);
 }
 
-
-
-
 function pintarMosaico(mosaico, items) {
   const W = mosaico.clientWidth;
   if (!W) return;
-  const g = 16, T = innerWidth >= 800 ? 340 : 200; 
+  const g = 16, T = innerWidth >= 800 ? 340 : 200;
   const ar = im => im.video ? 16 / 9 : (im.pdf && !im.doc) ? 1.4 : ((im.w / im.h) || 1);
   const especial = im => im.video || im.ancho === 12 || im.pdf;
   const suma = fila => fila.reduce((s, im) => s + ar(im), 0);
-  
   const filas = [];
   let just = [], col = [], span = 0;
   const cerrarJust = () => { if (just.length) { filas.push({ tipo: 'just', items: just }); just = []; } };
@@ -233,19 +213,21 @@ function pintarMosaico(mosaico, items) {
   mosaico.innerHTML = filas.map(f => {
     const fila = f.items, n = fila.length, disp = W - g * (n - 1);
     if (f.tipo === 'solo' && fila[0].pdf) return `<div class="revista-in" data-k="${idx.get(fila[0])}"></div>`;
-    
     const colW = (W - 11 * g) / 12, px = im => colW * im.ancho + g * (im.ancho - 1);
     let h;
+    const max = innerHeight * 0.8;
     if (f.tipo === 'solo') h = W / ar(fila[0]);
     else if (f.tipo === 'col') h = fila.reduce((s, im) => s + px(im) / ar(im), 0) / n;
     else h = disp / suma(fila);
+    const capada = f.tipo !== 'col' && h > max;
+    if (capada) h = max;
     const mb = fila.some(im => im.pie) ? ' style="margin-bottom:2.4rem"' : '';
-    return `<div class="fila-m"${mb}>` + fila.map(im => celda(im, h, idx.get(im), f.tipo === 'col' ? `0 0 ${px(im)}px` : ar(im))).join('') + '</div>';
+    return `<div class="fila-m"${mb}>` + fila.map(im => celda(im, h, idx.get(im), f.tipo === 'col' ? `0 0 ${px(im)}px` : capada ? `0 0 ${Math.round(h * ar(im))}px` : ar(im))).join('') + '</div>';
   }).join('');
   mosaico.querySelectorAll('.revista-in').forEach(el => {
     const im = items[el.dataset.k];
     el.innerHTML = `<div class="rev-marco"><iframe src="${im.archivo}#view=FitH&toolbar=0&navpanes=0" title="Revista" loading="lazy"></iframe></div>
-      <p class="chico"><a href="${im.archivo}" target="_blank" rel="noopener">${im.pie ? im.pie + ' · ' : ''}abrir revista</a></p>`;
+      <p class="chico"><a class="boton" href="${im.archivo}" target="_blank" rel="noopener">${im.pie ? im.pie + ' · ' : ''}abrir revista</a></p>`;
     const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { el.classList.add('visible'); obs.disconnect(); } }), { rootMargin: '0px 0px -10% 0px' });
     obs.observe(el);
   });
@@ -256,16 +238,15 @@ function celda(im, h, k, a) {
   if (im.video) return `<figure class="celda video" style="flex:1 1 0">
       <iframe style="width:100%;height:${h}px;border:0;display:block" src="https://www.youtube-nocookie.com/embed/${im.video}?rel=0" title="Video del proyecto" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>${pie}</figure>`;
   const fl = typeof a === 'string' ? a : `${a} 1 0`;
-  return `<figure class="celda ${im.ajuste === 'contener' ? 'contener' : ''}" style="flex:${fl};height:${h}px"><img src="${im.url}" alt="" draggable="false">${pie}</figure>`;
+  return `<figure class="celda ${im.ajuste === 'contener' ? 'contener' : ''}" style="flex:${fl};height:${h}px"><img src="${im.url}" alt="" draggable="false" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.hidden=true;this.classList.add('ok')">${pie}</figure>`;
 }
-
-addEventListener('resize', () => {
+addEventListener('resize', e => {
+  if (!cambioAncho(e)) return;
   const cp = document.querySelector('.contacto-pag');
   if (cp) cp.querySelectorAll('.papel').forEach(e => ponerEnCaja(e, cp));
   const m = document.querySelector('.mosaico');
   if (m && m._items) pintarMosaico(m, m._items);
 });
-
 
 const CONTACTO = { email: 'gualapab@gmail.com', instagram: '', texto: '' };
 function mostrarContacto() {
@@ -276,7 +257,6 @@ function mostrarContacto() {
       <p class="contacto-t"><a href="mailto:${CONTACTO.email}">${CONTACTO.email}</a></p>
       ${CONTACTO.instagram ? `<p class="chico"><a href="${CONTACTO.instagram}" target="_blank" rel="noopener">instagram</a></p>` : ''}
     </section>`;
-  
   const sec = vista.querySelector('.contacto-pag');
   papeles.forEach(p => {
     const el = document.createElement('img');
@@ -293,21 +273,26 @@ function ponerEnCaja(el, cont) {
   el.style.width = w + 'px';
   el.style.left = (Math.random() * Math.max(0, W - w)) + 'px';
   el.style.top = (Math.random() * Math.max(0, H - el.offsetHeight)) + 'px';
-  el.style.transform = `rotate(${Math.random() * 24 - 12}deg)`;
+  el.style.transform = `rotate(${Math.random() * 1440 - 720}deg)`;
 }
-
 
 function ruta() {
   const id = location.hash.slice(1);
   const i = datos.findIndex(p => p.id === id);
   preview.hidden = true;
-  if (id === 'contacto') { mostrarContacto(); inicio.hidden = true; vista.hidden = false; window.scrollTo(0, 0); return; }
+  if (id === 'contacto') { mostrarContacto(); inicio.hidden = true; vista.hidden = false; window.scrollTo(0, 0); setTimeout(animarMarca, 400); return; }
   if (i < 0) { vista.hidden = true; inicio.hidden = false; requestAnimationFrame(() => { tirar(); papeles.forEach(colocarUno); }); }
-  else { mostrarProyecto(i); inicio.hidden = true; vista.hidden = false; }
+  else { mostrarProyecto(i); inicio.hidden = true; vista.hidden = false; setTimeout(animarMarca, 400); }
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', ruta);
-
+function animarMarca() {
+  const v = document.querySelector('.volver');
+  if (!v || !esMovil.matches) return;
+  v.style.setProperty('--t', 1); v.classList.add('mov');
+  setTimeout(() => { v.style.setProperty('--t', 0); v.classList.remove('mov'); }, 1600);
+}
+setInterval(() => { if (!vista.hidden) animarMarca(); }, 8000);
 
 const pila = document.getElementById('pila');
 function tirar() {
@@ -321,7 +306,6 @@ function tirar() {
     }
     stickers = pila.querySelectorAll('.sticker');
   }
-  
   const W = pila.clientWidth, H = pila.clientHeight;
   const cols = W < 800 ? 3 : 6, filas = Math.ceil(stickers.length / cols);
   const orden = [...stickers].sort(() => Math.random() - .5);
@@ -336,8 +320,7 @@ function tirar() {
 }
 tirar();
 pila.addEventListener('click', () => { tirar(); papeles.forEach(colocarUno); });
-window.addEventListener('resize', () => { if (!inicio.hidden) { tirar(); papeles.forEach(colocarUno); } });
-
+window.addEventListener('resize', e => { if (cambioAncho(e) && !inicio.hidden) { tirar(); papeles.forEach(colocarUno); } });
 
 const elNombre = document.querySelector('.nombre');
 window.addEventListener('scroll', () => {
@@ -345,34 +328,30 @@ window.addEventListener('scroll', () => {
   elNombre.style.setProperty('--t', Math.min(1, window.scrollY / (window.innerHeight * 0.2)));
 }, { passive: true });
 
-
 document.addEventListener('dragstart', e => e.preventDefault());
-
 
 const hfImg = document.getElementById('halftone');
 const hf = hfImg.parentElement;
 hfImg.onload = () => { hfImg.hidden = false; };
-ponerSrc(hfImg, ['svg', ...EXT].map(e => `img/halftone.${e}`), () => hf.remove()); 
-
+ponerSrc(hfImg, ['svg', ...EXT].map(e => `img/halftone.${e}`), () => hf.remove());
 window.addEventListener('scroll', () => {
   hf.style.transform = `translate3d(0, ${window.scrollY * 0.25}px, 0)`;
 }, { passive: true });
 
-
 const papeles = [];
 function colocarUno(el) {
   const W = pila.clientWidth, H = pila.clientHeight;
-  if (!W || !H) return; 
+  if (!W || !H) return;
   const w = el.offsetWidth || 300, h = el.offsetHeight || 300;
   el.style.left = (Math.random() * Math.max(0, W - w)) + 'px';
   el.style.top = (Math.random() * Math.max(0, H - h)) + 'px';
-  el.style.transform = `rotate(${Math.random() * 24 - 12}deg)`;
+  el.style.transform = `rotate(${Math.random() * 1440 - 720}deg)`;
 }
 async function cargarPapeles() {
   for (let n = 1; n <= 20; n++) {
     const nn = String(n).padStart(2, '0');
     let url = null;
-    for (const e of ['svg', ...EXT]) { const u = `img/papeles/${nn}.${e}`; if (await existe(u)) { url = u; break; } }
+    for (const e of ['svg', ...EXT]) { const u = `img/papeles/${nn}.${e}`; if (await existeArchivo(u)) { url = u; break; } }
     if (!url) break;
     const el = document.createElement('img');
     el.className = 'papel'; el.alt = ''; el.draggable = false;
@@ -383,15 +362,12 @@ async function cargarPapeles() {
 }
 cargarPapeles();
 
-
-
 const LETRAS_MARCA = [['p',0,0,1.1,0],['a',0,-8,1.1,0],['b',0,0,1.1,14],['l',-12,0,1.3,0],['o',0,18,1.3,0],
                       ['g',0,0,1.1,-16],['u',0,-16,1.2,0],['a',14,0,1,10],['l',0,14,1.2,0],['a',0,0,1.1,-12]];
 function marca() {
   const tramo = ls => ls.map(([ch,x,y,s,r]) => `<span class="tc"><span class="tl" style="--x:${x};--y:${y};--s:${s};--r:${r}">${ch}</span></span>`).join('');
-  return `<a class="volver" href="#" aria-label="pablo guala">${tramo(LETRAS_MARCA.slice(0,5))} ${tramo(LETRAS_MARCA.slice(5))}</a>`;
+  return `<a class="volver" href="#" aria-label="pablo guala">${tramo(LETRAS_MARCA.slice(0,5))} ${tramo(LETRAS_MARCA.slice(5))}</a><a class="logo-home" href="#" aria-label="inicio"><img src="img/logo.svg" alt="" onerror="this.parentNode.remove()"></a>`;
 }
-
 window.addEventListener('scroll', () => {
   if (!esMovil.matches) return;
   const t = Math.min(1, window.scrollY / (window.innerHeight * 0.2));

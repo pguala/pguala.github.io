@@ -171,7 +171,7 @@ a:focus-visible { outline: 2px solid var(--acento-texto); outline-offset: 4px; }
 .contacto-t { font-size: clamp(2rem, 6vw, 4.5rem); font-weight: 900; letter-spacing: -.045em; line-height: .95; margin-top: var(--s1); }
 
 /* /**/
-.btn-contacto { display: inline-block; border: 0px solid var(--tinta); border-radius: null; padding: .35em .95em .3em; font-weight: 900; color: var(--tinta); text-decoration: none; transition: background .2s, border-color .2s, color .2s; }
+.btn-contacto { display: inline-block; border: 0px solid var(--tinta); padding: 0em; color: var(--tinta); text-decoration: none; transition: background .2s, border-color .2s, color .2s; }
 .btn-contacto:hover { background: var(--acento); border-color: var(--acento); color: #000; }
 .contacto-t a { color: var(--tinta); text-decoration: none; }
 .contacto-t a:hover { color: var(--acento-texto); }
