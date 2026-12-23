@@ -1,0 +1,296 @@
+{
+  "proyectos": [
+    {
+      "id": "ajuar",
+      "titulo": "Ajuar",
+      "anio": 2026,
+      "descripcion": "Concepto y dirección creativa de la campaña editorial para el festival IISAFF 2026. La propuesta explora la arqueología personal, tomando la cámara de fotos de mi abuela para traducir sus gestos a través de una producción fotográfica y un fanzine. Fotografías de la producción: Santiago Franco Schicke",
+      "categoria": "diseño editorial y dirección creativa",
+      "detalles": {
+        "01": {
+          "pie": "Afiche",
+          "ancho": 6
+        },
+        "02": {
+          "pie": "Afiche",
+          "ancho": 6
+        },
+        "03": {
+          "ancho": 4
+        },
+        "04": {
+          "ancho": 4
+        },
+        "05": {
+          "ancho": 4
+        },
+        "06": {
+          "ancho": 4,
+          "pie": "Intervención analógica"
+        },
+        "07": {
+          "ancho": 4,
+          "ajuste": "contener",
+          "pie": "Foto analógica autoral"
+        },
+        "08": {
+          "ancho": 4
+        },
+        "09": {
+          "ancho": 4
+        },
+        "10": {
+          "ancho": 4
+        },
+        "11": {
+          "ancho": 4
+        },
+        "12": {
+          "ancho": 4
+        },
+        "13": {
+          "ancho": 4,
+          "ajuste": "contener"
+        },
+        "14": {
+          "ancho": 4
+        },
+        "15": {
+          "ancho": 4
+        },
+        "16": {
+          "ancho": 4,
+          "ajuste": "contener"
+        },
+        "17": {
+          "ancho": 4
+        }
+      }
+    },
+    {
+      "id": "mind",
+      "titulo": "Mind the Machine",
+      "anio": 2026,
+      "descripcion": "Proyecto editorial inspirado en la marca inglesa «Adam Jones Studio» que explora el humor, el juego y los oficios manuales como formas de resistencia «neoludista» frente a la sobreestimulación tecnológica. Desarrollado a través de fotografía, ilustración y collage.",
+      "categoria": "diseño editorial"
+    },
+    {
+      "id": "signadx",
+      "titulo": "Signadx",
+      "anio": 2026,
+      "descripcion": "Proyecto autoral que explora la memoria heredada como origen del gusto y la construcción de la identidad visual y afectiva. Reúne objetos, imágenes y referencias personales. Fotografías de la producción: Majo Casacó",
+      "categoria": "proyecto autoral",
+      "detalles": {
+        "01": {
+          "pie": "Estilismo y dirección creativa",
+          "ancho": 12
+        },
+        "02": {
+          "pie": "Moodboard general",
+          "ancho": 12
+        },
+        "03": {
+          "pie": "Ilustraciones y fotografía autorales",
+          "ancho": 6
+        },
+        "04": {
+          "ancho": 6
+        },
+        "05": {
+          "ancho": 6
+        },
+        "06": {
+          "ancho": 6
+        },
+        "07": {
+          "pie": "Ilustraciones y fotografía autorales",
+          "ancho": 6
+        },
+        "08": {
+          "ancho": 6
+        },
+        "09": {
+          "pie": "Instalación artística",
+          "ancho": 12
+        },
+        "10": {
+          "ajuste": "contener",
+          "pie": "Logotipo",
+          "ancho": 4
+        },
+        "11": {
+          "ajuste": "contener",
+          "pie": "Postales",
+          "ancho": 8
+        }
+      }
+    },
+    {
+      "id": "dimension",
+      "titulo": "Dimensión Queer · Teatro Solís",
+      "anio": 2023,
+      "descripcion": "Diseño de identidad visual, afiche y piezas gráficas para redes sociales de la obra teatral Dimensión Queer, presentada en el Teatro Solís.",
+      "categoria": "diseño gráfico",
+      "detalles": {
+        "01": {
+          "pie": "Proceso",
+          "ancho": 12
+        },
+        "02": {
+          "pie": "Afiche"
+        },
+        "04": {
+          "pie": "Redes sociales"
+        }
+      }
+    },
+    {
+      "id": "experiencia",
+      "titulo": "Experiencia Ballroom",
+      "anio": 2022,
+      "descripcion": "Diseño de piezas gráficas para redes sociales de Experiencia Ballroom, un ciclo de talleres y encuentros en torno a la cultura ballroom seleccionado por el INAE (Instituto Nacional de Artes Escénicas).",
+      "categoria": "diseño gráfico",
+      "detalles": {
+        "01": {
+          "pie": "Iconografía",
+          "ancho": 12
+        },
+        "02": {
+          "pie": "Redes sociales"
+        }
+      }
+    },
+    {
+      "id": "fdd",
+      "titulo": "Frente Diverso y Disidente",
+      "anio": 2022,
+      "descripcion": "Diseño de identidad visual y logotipo para el Frente Diverso y Disidente, un espacio colectivo y plataforma LGBTIQNB+.",
+      "categoria": "rediseño de identidad",
+      "detalles": {
+        "01": {
+          "ajuste": "contener",
+          "pie": "Isologo",
+          "ancho": 5
+        },
+        "02": {
+          "ajuste": "contener",
+          "pie": "Proceso y opciones",
+          "ancho": 7
+        },
+        "03": {
+          "pie": "Identidad visual final (marcas y sub marcas)",
+          "ancho": 12
+        }
+      }
+    },
+    {
+      "id": "pieles",
+      "titulo": "Pieles",
+      "anio": 2022,
+      "descripcion": "Diseño de piezas gráficas para redes sociales de Pieles, proyecto artístico y performático realizado con el apoyo del Fondo de apoyo a proyectos artísticos con perspectiva LGBTIQ+ de la Intendencia de Montevideo.",
+      "categoria": "diseño gráfico",
+      "detalles": {
+        "01": {
+          "pie": "Iconografía",
+          "ancho": 12
+        },
+        "02": {
+          "pie": "Redes sociales"
+        }
+      }
+    },
+    {
+      "id": "drugs",
+      "titulo": "Drugs · Eros White",
+      "anio": 2018,
+      "descripcion": "Dirección, guión técnico y colorización del videoclip «Drugs» de Eros White.",
+      "video": "https://www.youtube.com/watch?v=fmyHJq3dWhY",
+      "detalles": {
+        "01": {
+          "ancho": 8
+        },
+        "02": {
+          "ancho": 4,
+          "pie": "Single cover"
+        }
+      },
+      "categoria": "audiovisual y dirección creativa"
+    },
+    {
+      "id": "fiesta",
+      "titulo": "Fiesta Bicha",
+      "anio": 2017,
+      "descripcion": "Diseño de afiches y fotografía de retrato para Fiesta Bicha.",
+      "categoria": "diseño gráfico y fotografía",
+      "detalles": {
+        "01": {
+          "pie": "Afiche",
+          "ancho": 3
+        },
+        "02": {
+          "ancho": 3
+        },
+        "03": {
+          "pie": "Afiche",
+          "ancho": 3
+        },
+        "04": {
+          "ancho": 3
+        },
+        "05": {
+          "ancho": 3
+        }
+      }
+    },
+    {
+      "id": "formula",
+      "titulo": "Formula Records",
+      "anio": 2017,
+      "descripcion": "Diseño de identidad visual y logotipo para la discográfica Formula Records.",
+      "categoria": "identidad",
+      "detalles": {
+        "01": {
+          "pie": "Afiche",
+          "ancho": 4
+        },
+        "02": {
+          "ancho": 8
+        },
+        "03": {
+          "pie": "Logotipos en sus distintas aplicaciones",
+          "ancho": 6
+        },
+        "04": {
+          "pie": "Papelería",
+          "ancho": 6
+        },
+        "05": {
+          "pie": "Arte",
+          "ancho": 6
+        },
+        "06": {
+          "pie": "Concepto aplicado",
+          "ancho": 6
+        }
+      }
+    },
+    {
+      "id": "malgusto",
+      "titulo": "Malgusto Tour Uruguay",
+      "anio": 2017,
+      "descripcion": "Diseño de afiche para el concierto de Las Bistecs en Uruguay.",
+      "categoria": "diseño gráfico y fotografía",
+      "video": "https://www.youtube.com/watch?v=5jyOOF4xGPk",
+      "detalles": {
+        "01": {
+          "pie": "Foto",
+          "ancho": 6
+        },
+        "02": {
+          "pie": "Afiche",
+          "ancho": 6
+        }
+      }
+    }
+  ]
+}
