@@ -146,13 +146,13 @@
     },
     {
       "id": "experiencia",
-      "titulo": "Experiencia Ballroom",
+      "titulo": "Experiencia Ballroom · INAE",
       "anio": 2022,
       "descripcion": "Diseño de piezas gráficas para redes sociales de Experiencia Ballroom, un ciclo de talleres y encuentros en torno a la cultura ballroom seleccionado por el INAE (Instituto Nacional de Artes Escénicas).",
       "categoria": "diseño gráfico",
       "detalles": {
         "01": {
-          "pie": "Iconografía",
+          "pie": "Iconografía representativa de las distintas categorías de Barroom",
           "ancho": 12
         },
         "02": {
@@ -287,7 +287,7 @@
     },
     {
       "id": "malgusto",
-      "titulo": "Malgusto Tour Uruguay",
+      "titulo": "Malgusto Tour · Las Bistecs",
       "anio": 2017,
       "descripcion": "Diseño de afiche para el concierto de Las Bistecs en Uruguay.",
       "categoria": "diseño gráfico y fotografía",
